@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Howzat Scoring</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="logo">🟢 <span>CrickScore</span></div>
+    </header>
+    <div class="main-wrap">
+      <div class="container">
+          <h1>Cricket Scorer</h1>
+          <form id="teamForm">
+              <input type="text" id="team1" placeholder="Team 1 Name" required>
+              <input type="text" id="team2" placeholder="Team 2 Name" required>
+              <input type="text" id="bat1" placeholder="Striker Batter" required>
+              <input type="text" id="bat2" placeholder="Non-striker Batter" required>
+              <input type="text" id="bowler" placeholder="Bowler" required>
+              <label>
+                Overs per innings:
+                <input type="number" id="oversInput" min="1" max="50" value="2" required>
+              </label>
+              <button type="submit">Start Match</button>
+          </form>
+
+          <div id="scoringSection" style="display:none;">
+              <h2 id="matchInfo"></h2>
+
+              <div class="row">
+                  <input type="number" id="runs" min="0" max="6" placeholder="Runs">
+                  <label class="inline">
+                    Wicket
+                    <input type="checkbox" id="wicket">
+                  </label>
+                  <button id="addBall">Add Ball</button>
+              </div>
+
+              <div class="players" id="playerInfo"></div>
+
+              <div class="controls-row">
+                <button id="endInnings">End Innings</button>
+                <button id="downloadXml">Download Scorecard</button>
+                <button id="resetMatch">Reset Match</button>
+              </div>
+
+              <div class="mini-panels">
+                <div>
+                  <h3>Current Target</h3>
+                  <div id="targetInfo" class="panel">-</div>
+                </div>
+                <div>
+                  <h3>Ball-by-ball</h3>
+                  <div id="commentary" class="panel commentary"><ul id="commList"></ul></div>
+                </div>
+              </div>
+
+              <pre id="xmlData"></pre>
+          </div>
+      </div>
+
+      <aside class="live-scorecard" id="liveScorecard">
+          <!-- Populates via JS -->
+          <h3>Live Scorecard</h3>
+          <div id="sidebarContent"></div>
+      </aside>
+    </div>
+    <footer>
+        <span>Made with 🏏 by CrickScore | © 2025</span>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>
